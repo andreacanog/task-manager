@@ -18,6 +18,10 @@ module Mutations
         return { success: false, errors: ["Task not found"] }
       end
 
+      if task.list.board.user_id != user.id
+        return { success: false, errors: ["Not authorized"] }
+      end
+
       task.destroy
       { success: true, errors: [] }
     end
