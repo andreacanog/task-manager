@@ -21,6 +21,10 @@ module Mutations
         return { task: nil, errors: ["Task not found"] }
       end
 
+      if task.list.board.user_id != user.id
+        return { task: nil, errors: ["Not authorized"] }
+      end
+
       task.title = title if title
       task.description = description if description
       task.completed = completed unless completed.nil?
