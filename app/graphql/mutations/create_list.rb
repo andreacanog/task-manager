@@ -19,6 +19,10 @@ module Mutations
         return { list: nil, errors: ["Board not found"] }
       end
 
+      if board.user_id != user.id
+        return { list: nil, errors: ["Not authorized"] }
+      end
+
       position = board.lists.count + 1
       list = List.new(title: title, board: board, position: position)
 

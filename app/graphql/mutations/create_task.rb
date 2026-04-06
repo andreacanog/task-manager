@@ -20,6 +20,10 @@ module Mutations
         return { task: nil, errors: ["List not found"] }
       end
 
+      if list.board.user_id != user.id
+        return { task: nil, errors: ["Not authorized"] }
+      end
+
       position = list.tasks.count + 1
       task = Task.new(title: title, description: description, list: list, position: position, completed: false)
 
