@@ -10,8 +10,8 @@ module Types
       context.schema.object_from_id(id, context)
     end
 
-    field :nodes, [Types::NodeType, null: true], null: true, description: "Fetches a list of objects given a list of IDs." do
-      argument :ids, [ID], required: true, description: "IDs of the objects."
+    field :nodes, [ Types::NodeType, null: true ], null: true, description: "Fetches a list of objects given a list of IDs." do
+      argument :ids, [ ID ], required: true, description: "IDs of the objects."
     end
 
     def nodes(ids:)
@@ -19,7 +19,7 @@ module Types
     end
 
     # Boards
-    field :boards, [Types::BoardType], null: false
+    field :boards, [ Types::BoardType ], null: false
     def boards
       Board.all
     end
@@ -32,7 +32,7 @@ module Types
     end
 
     # Lists
-    field :lists, [Types::ListType], null: false do
+    field :lists, [ Types::ListType ], null: false do
       argument :board_id, ID, required: true
     end
     def lists(board_id:)
@@ -40,7 +40,7 @@ module Types
     end
 
     # Tasks
-    field :tasks, [Types::TaskType], null: false do
+    field :tasks, [ Types::TaskType ], null: false do
       argument :list_id, ID, required: true
     end
     def tasks(list_id:)

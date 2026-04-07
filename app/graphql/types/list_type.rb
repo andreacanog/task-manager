@@ -3,6 +3,6 @@ module Types
     field :id, ID, null: false
     field :title, String, null: false
     field :position, Integer, null: false
-    field :tasks, [Types::TaskType], null: false
+    field :tasks, [ Types::TaskType ], null: false
   end
 end

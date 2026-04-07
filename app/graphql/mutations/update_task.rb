@@ -6,23 +6,23 @@ module Mutations
     argument :completed, Boolean, required: false
 
     field :task, Types::TaskType, null: true
-    field :errors, [String], null: false
+    field :errors, [ String ], null: false
 
     def resolve(id:, title: nil, description: nil, completed: nil)
       user = context[:current_user]
 
       if user.nil?
-        return { task: nil, errors: ["You must be logged in"] }
+        return { task: nil, errors: [ "You must be logged in" ] }
       end
 
       task = Task.find_by(id: id)
 
       if task.nil?
-        return { task: nil, errors: ["Task not found"] }
+        return { task: nil, errors: [ "Task not found" ] }
       end
 
       if task.list.board.user_id != user.id
-        return { task: nil, errors: ["Not authorized"] }
+        return { task: nil, errors: [ "Not authorized" ] }
       end
 
       task.title = title if title
