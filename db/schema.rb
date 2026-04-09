@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_11_021924) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_09_171319) do
   create_table "boards", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "title"
@@ -32,6 +32,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_11_021924) do
     t.boolean "completed"
     t.datetime "created_at", null: false
     t.text "description"
+    t.date "due_date"
     t.integer "list_id", null: false
     t.integer "position"
     t.string "title"

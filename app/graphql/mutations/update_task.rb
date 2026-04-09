@@ -4,11 +4,12 @@ module Mutations
     argument :title, String, required: false
     argument :description, String, required: false
     argument :completed, Boolean, required: false
+    argument :due_date, String, required: false
 
     field :task, Types::TaskType, null: true
     field :errors, [ String ], null: false
 
-    def resolve(id:, title: nil, description: nil, completed: nil)
+    def resolve(id:, title: nil, description: nil, completed: nil, due_date: nil)
       user = context[:current_user]
 
       if user.nil?
@@ -28,6 +29,7 @@ module Mutations
       task.title = title if title
       task.description = description if description
       task.completed = completed unless completed.nil?
+      task.due_date = due_date if due_date
 
       if task.save
         { task: task, errors: [] }

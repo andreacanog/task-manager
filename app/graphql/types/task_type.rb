@@ -5,5 +5,6 @@ module Types
     field :description, String, null: true
     field :position, Integer, null: false
     field :completed, Boolean, null: false
+    field :due_date, String, null: true
   end
 end
