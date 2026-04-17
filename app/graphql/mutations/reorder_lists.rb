@@ -1,7 +1,7 @@
 module Mutations
     class ReorderLists < BaseMutation
-        argument :board_id, Integer, required: true
-        argument :list_ids, [ Integer ], required: true
+        argument :board_id, ID, required: true
+        argument :list_ids, [ ID ], required: true
 
         field :lists, [ Types::ListType ], null: false
         field :errors, [ String ], null: false

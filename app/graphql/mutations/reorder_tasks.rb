@@ -1,7 +1,7 @@
 module Mutations
     class ReorderTasks < BaseMutation
-        argument :list_id, Integer, required: true
-        argument :task_ids, [ Integer ], required: true
+        argument :list_id, ID, required: true
+        argument :task_ids, [ ID ], required: true
 
         field :tasks, [ Types::TaskType ], null: false
         field :errors, [ String ], null: false
