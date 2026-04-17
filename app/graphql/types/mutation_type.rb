@@ -13,5 +13,7 @@ module Types
     field :create_task, mutation: Mutations::CreateTask
     field :update_task, mutation: Mutations::UpdateTask
     field :delete_task, mutation: Mutations::DeleteTask
+    field :reorder_lists, mutation: Mutations::ReorderLists
+    field :reorder_tasks, mutation: Mutations::ReorderTasks
   end
 end
