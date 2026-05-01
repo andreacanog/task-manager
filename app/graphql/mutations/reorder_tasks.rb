@@ -25,7 +25,7 @@ module Mutations
 
             task_ids.each_with_index do |id, index|
                 task = Task.find_by(id: id)
-                task.update(position: index)
+                task.update(position: index, list_id: list_id)
             end
 
             { tasks: list.tasks.order(:position), errors: [] }
