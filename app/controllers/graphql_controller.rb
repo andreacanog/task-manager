@@ -19,9 +19,11 @@ class GraphqlController < ApplicationController
 
   def current_user
     token = request.headers["Authorization"]&.split(" ")&.last
+    Rails.logger.info "TOKEN: #{token&.first(20)}"
     return nil unless token
 
     decoded = JwtHelper.decode(token)
+    Rails.logger.info "DECODED: #{decoded}"
     return nil unless decoded
 
     User.find_by(id: decoded["user_id"])
