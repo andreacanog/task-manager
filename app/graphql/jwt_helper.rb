@@ -8,7 +8,9 @@ module JwtHelper
 
   def self.decode(token)
     JWT.decode(token, SECRET, true, algorithm: "HS256")[0]
-  rescue JWT::DecodeError
+  rescue JWT::DecodeError => e
+    Rails.logger.error "JWT DECODE ERROR: #{e.message}"
+    Rails.logger.error "SECRET: #{SECRET&.first(5)}"
     nil
   end
 end
