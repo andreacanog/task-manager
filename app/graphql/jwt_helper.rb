@@ -1,5 +1,5 @@
 module JwtHelper
-  SECRET = Rails.application.credentials.jwt_secret
+  SECRET = ENV["JWT_SECRET"] || Rails.application.credentials.jwt_secret
 
   def self.encode(payload)
     payload[:exp] = 30.minutes.from_now.to_i
