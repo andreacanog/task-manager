@@ -21,14 +21,14 @@ module Types
     # Boards
     field :boards, [ Types::BoardType ], null: false
     def boards
-      Board.all
+      context[:current_user].boards  
     end
 
     field :board, Types::BoardType, null: true do
       argument :id, ID, required: true
     end
     def board(id:)
-      Board.find(id)
+      context[:current_user].boards.find(id)  
     end
 
     # Lists
@@ -36,7 +36,8 @@ module Types
       argument :board_id, ID, required: true
     end
     def lists(board_id:)
-      List.where(board_id: board_id)
+      board = context[:current_user].boards.find(board_id)  
+      board.lists
     end
 
     # Tasks
